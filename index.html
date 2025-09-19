@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Layer Farm - Investment Opportunity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f0f8ff" width="1200" height="800"/><g fill="%23667eea" opacity="0.1"><circle cx="200" cy="200" r="150"/><circle cx="800" cy="150" r="100"/><circle cx="1000" cy="400" r="120"/></g></svg>');
+            color: white;
+            text-align: center;
+            padding: 150px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(238, 90, 82, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(238, 90, 82, 0.4);
+        }
+
+        .section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d3748;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-stat {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .highlight-stat h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-stat p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .financial-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .financial-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .financial-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .financial-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .financial-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .risk-mitigation {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(238, 90, 82, 0.1));
+            border-left: 4px solid #ff6b6b;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .metric-value {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Ghana Layer Farm</div>
+            <ul class="nav-links">
+                <li><a href="#opportunity">Opportunity</a></li>
+                <li><a href="#financials">Financials</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Premium Egg Production in Ghana</h1>
+            <p>Capitalize on Ghana's rapidly growing egg market with a profitable, scalable layer farming enterprise</p>
+            <a href="#opportunity" class="cta-button">View Investment Opportunity</a>
+        </div>
+    </section>
+
+    <section id="opportunity" class="section">
+        <div class="container">
+            <h2 class="section-title">Market Opportunity</h2>
+            
+            <div class="highlight-stat">
+                <h3>1,858%</h3>
+                <p>Increase in per capita egg consumption since 1995 (12 to 235 eggs annually)</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Growing Demand</h3>
+                    <p>Ghana's egg consumption has surged from 12 eggs per person annually in 1995 to an estimated 235 by 2020, driven by successful public health campaigns and nutritional awareness.</p>
+                    <div class="metric">
+                        <span>Market Growth Rate</span>
+                        <span class="metric-value">18.5% CAGR</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Supply Gap</h3>
+                    <p>Ghana satisfies less than 20% of total poultry demand domestically, creating a GH₵3.2 billion annual import gap and significant opportunity for local producers.</p>
+                    <div class="metric">
+                        <span>Import Dependency</span>
+                        <span class="metric-value">80%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Government Support</h3>
+                    <p>National Poultry Development Policy targets 40% self-sufficiency by 2025, with VAT exemptions on inputs and access to support programs like PIS and PFJ 2.0.</p>
+                    <div class="metric">
+                        <span>Policy Support Level</span>
+                        <span class="metric-value">High</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="financials" class="section">
+        <div class="container">
+            <h2 class="section-title">Financial Projections</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Initial Investment</h3>
+                    <div class="metric">
+                        <span>Total Startup Capital</span>
+                        <span class="metric-value">GH₵9,975</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <p>Covers housing, equipment, initial flock, and 8-month operational runway until revenue generation begins.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Revenue Potential</h3>
+                    <div class="metric">
+                        <span>18-Month Cycle Revenue</span>
+                        <span class="metric-value">GH₵29,480</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <p>Based on 48 laying hens producing 38 crates monthly at GH₵55 per crate farm-gate price.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Profitability</h3>
+                    <div class="metric">
+                        <span>Net Profit (18 months)</span>
+                        <span class="metric-value">GH₵19,870</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%"></div>
+                    </div>
+                    <p>199% ROI with break-even achieved in month 7 of operations.</p>
+                </div>
+            </div>
+
+            <div class="financial-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Startup Cost Category</th>
+                            <th>Amount (GH₵)</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Initial Operational Runway (8 months)</td>
+                            <td>5,422.50</td>
+                            <td>54.3%</td>
+                        </tr>
+                        <tr>
+                            <td>Housing & Infrastructure</td>
+                            <td>1,800.00</td>
+                            <td>18.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Initial Flock (55 chicks)</td>
+                            <td>1,402.50</td>
+                            <td>14.1%</td>
+                        </tr>
+                        <tr>
+                            <td>Equipment (Battery Cages)</td>
+                            <td>1,350.00</td>
+                            <td>13.5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="risk-mitigation">
+                <h3>Risk Mitigation Strategy</h3>
+                <p><strong>Feed Cost Management:</strong> Join Greater Accra Poultry Farmers Association (GAPFA) for 15-20% discount on feed costs, which represent 89% of operational expenses.</p>
+                <p><strong>Disease Prevention:</strong> Battery cage system reduces disease risk by 60% compared to deep litter systems, protecting the entire investment.</p>
+                <p><strong>Market Risk:</strong> Conservative pricing assumptions (GH₵55/crate vs market range of GH₵45-80) provide safety margin.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="section">
+        <div class="container">
+            <h2 class="section-title">Growth Strategy</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Phase 1: Proof of Concept (Year 1-2)</h3>
+                    <p>Establish 50-bird operation, master management systems, and build local customer base. Focus on achieving projected profitability and operational excellence.</p>
+                    <div class="metric">
+                        <span>Target Capacity</span>
+                        <span class="metric-value">50 Birds</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Phase 2: Scaling (Year 2-3)</h3>
+                    <p>Reinvest profits to expand to 100-150 birds using modular battery cage system. Leverage established supplier relationships and customer base.</p>
+                    <div class="metric">
+                        <span>Target Capacity</span>
+                        <span class="metric-value">150 Birds</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Phase 3: Market Penetration (Year 4+)</h3>
+                    <p>Scale to 200+ birds and target institutional customers (schools, restaurants, chop bars). Develop branded packaging and premium market positioning.</p>
+                    <div class="metric">
+                        <span>Target Capacity</span>
+                        <span class="metric-value">200+ Birds</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-stat">
+                <h3>3-5X</h3>
+                <p>Expected revenue multiplication through phased scaling approach</p>
+            </div>
+
+            <h3 style="text-align: center; margin: 3rem 0 2rem;">Competitive Advantages</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>Superior Biosecurity</h3>
+                    <p>Battery cage system provides 60% lower disease risk compared to deep litter systems, protecting investment and ensuring consistent production.</p>
+                </div>
+                <div class="card">
+                    <h3>Premium Breed Selection</h3>
+                    <p>Isa Brown breed chosen for heat tolerance and 300+ eggs/year production potential, optimized for Ghana's tropical climate.</p>
+                </div>
+                <div class="card">
+                    <h3>Cost Optimization</h3>
+                    <p>GAPFA membership provides 15-20% feed cost savings, and battery cage system eliminates feed wastage through precision feeding.</p>
+                </div>
+                <div class="card">
+                    <h3>Regulatory Compliance</h3>
+                    <p>Full ORC and MoFA registration provides access to government support programs and establishes credibility with suppliers and customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Investment Opportunity</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Join us in capitalizing on Ghana's rapidly growing egg market</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Seeking Investment</h3>
+                    <p>GH₵9,975</p>
+                    <p>Initial Capital</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Expected Returns</h3>
+                    <p>199% ROI</p>
+                    <p>18-Month Cycle</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Break-even Period</h3>
+                    <p>7 Months</p>
+                    <p>From Start of Operations</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <a href="mailto:investor@ghanilayerfarm.com" class="cta-button">Contact for Investment Details</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate progress bars when they come into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressFill = entry.target.querySelector('.progress-fill');
+                    if (progressFill) {
+                        progressFill.style.width = progressFill.style.width || '90%';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add floating animation to cards
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
